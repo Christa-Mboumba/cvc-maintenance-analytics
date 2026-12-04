@@ -16,3 +16,6 @@ OPEX = énergie × tarif + charges hors énergie (pas exclusivement maintenance)
 
 ## Vérification
 Les 216 lignes et les formules OPEX, économie et carbone ont été comparées à l'instantané web sans écart. Tests Python, rendu navigateur et Power BI Desktop non exécutés ici. Collecte publique API facultative non testée.
+
+## Performance avancée et plan d'action
+Voir [PERFORMANCE.md](PERFORMANCE.md) : disponibilité, MTTR, MTBF estimé, préventif, COP et suivi des actions, données complémentaires fictives.
