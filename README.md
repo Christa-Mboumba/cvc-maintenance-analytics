@@ -1,5 +1,3 @@
-# CVC Insights — Maintenance et performance
+# CVC Maintenance Analytics
 
-18 sites, suivi des interventions, arrêts, énergie, CAPEX et OPEX.
-
-Projet de portfolio assisté par IA. Données fictives, aucune donnée employeur. Facteurs d’émission illustratifs à remplacer par des facteurs documentés avant usage réel.
+Pilotage technique, énergétique, financier et carbone. Cas d'étude fictif, projet personnel assisté par IA. Ouvrir index.html dans un navigateur.
