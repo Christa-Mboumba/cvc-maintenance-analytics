@@ -1,9 +1,11 @@
 # CVC Maintenance Analytics | Christa
 
+**[▶ Ouvrir l’application interactive en ligne](https://christa-mboumba.github.io/cvc-maintenance-analytics/)**
+
 Projet de portfolio assisté par IA : 18 sites fictifs, 12 mois (2026), 216 lignes site/mois, six familles techniques. Aucune donnée employeur.
 
 ## Application
-Ouvrir index.html dans un navigateur moderne. Tableau de bord filtrable : CAPEX, OPEX, écart budgétaire, consommations et émissions. Module maintenance : arrêts mensuels, classement des sites, interventions, heures d’arrêt par intervention et export CSV. GitHub Pages à activer (main / root).
+Ouvrir index.html dans un navigateur moderne. Tableau de bord filtrable : CAPEX, OPEX, écart budgétaire, consommations et émissions. Module maintenance : arrêts mensuels, classement des sites, interventions, heures d’arrêt par intervention et export CSV. Application publiée sur GitHub Pages.
 
 ## Pipeline
 Python 3.10+ : `python build.py` crée energy.sqlite, reporting.csv, query.pq, measures.dax et régénère powerbi/Portfolio.pbip. SQL : schema.sql, analyse.sql. Instantané de reporting fourni dans data/reporting.csv. Voir POWERBI.md et IA.md.
