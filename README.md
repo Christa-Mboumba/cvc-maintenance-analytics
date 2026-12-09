@@ -1,23 +1,44 @@
-# CVC Maintenance Analytics | Christa
+# CVC Control — GMAO & performance énergétique
 
-**[▶ Ouvrir l’application interactive en ligne](https://christa-mboumba.github.io/cvc-maintenance-analytics/)**
+**Christa Mboumba Kondo · Gestion technique des bâtiments**
 
-Projet de portfolio assisté par IA : 18 sites fictifs, 12 mois (2026), 216 lignes site/mois, six familles techniques. Aucune donnée employeur.
+[Ouvrir l'application](https://christa-mboumba.github.io/cvc-maintenance-analytics/)
 
-## Application
-Ouvrir index.html dans un navigateur moderne. Tableau de bord filtrable : CAPEX, OPEX, écart budgétaire, consommations et émissions. Module maintenance : arrêts mensuels, classement des sites, interventions, heures d’arrêt par intervention et export CSV. Application publiée sur GitHub Pages.
+Outil indépendant de gestion de maintenance assistée par ordinateur, orienté patrimoine CVC tertiaire. Le registre démarre vide : aucune donnée de démonstration ni valeur de performance présupposée.
 
-## Pipeline
-Python 3.10+ : `python build.py` crée energy.sqlite, reporting.csv, query.pq, measures.dax et régénère powerbi/Portfolio.pbip. SQL : schema.sql, analyse.sql. Instantané de reporting fourni dans data/reporting.csv. Voir POWERBI.md et IA.md.
+## Fonctions
 
-## Résultats de démonstration
-CAPEX 363 779 EUR ; OPEX annuel 892 192,975 EUR ; budget 929 983,19 EUR ; 984 interventions ; 3 054 h d’arrêt ; émissions 397,160042 tCO2e ; écart à référence 31,343852 tCO2e ; économie énergétique valorisée 35 203,165 EUR.
+- Registre des sites et équipements, localisation, criticité et état.
+- Ordres de travail correctifs, préventifs et amélioratifs : priorité, affectation, échéance, statut, bilan, temps de réparation et coûts.
+- Plans de maintenance périodique avec génération d'interventions et report de prochaine échéance.
+- Relevés de fonctionnement et d'énergie, suivi des budgets OPEX/CAPEX.
+- Tableau de bord filtrable par site et année et indicateurs calculés à partir des données saisies.
+- Rapport imprimable/PDF, classeur Excel (.xlsx), CSV des interventions et sauvegarde/restauration JSON.
 
-## Hypothèses et limites
-OPEX = énergie × tarif + charges hors énergie (pas exclusivement maintenance). CO2e = kWh × facteur / 1000. Facteurs gaz 0,227, électricité 0,055 kgCO2e/kWh illustratifs, non certifiés. Voir https://base-empreinte.ademe.fr/. Pas de correction climatique ni carbone des travaux. Les interventions ne sont pas assimilées aux pannes ; les heures d'arrêt par intervention ne sont ni MTTR ni MTBF. La disponibilité exige une durée planifiée et des arrêts non chevauchants ; ces données ne sont pas disponibles. Ce n'est pas une GMAO opérationnelle. Classement descriptif sans diagnostic de panne.
+## Démarrage
 
-## Vérification
-Les 216 lignes et les formules OPEX, économie et carbone ont été comparées à l'instantané web sans écart. Tests Python, rendu navigateur et Power BI Desktop non exécutés ici. Collecte publique API facultative non testée.
+1. Créer un site, puis ses équipements.
+2. Enregistrer les interventions et les plans préventifs.
+3. Renseigner les relevés de fonctionnement et les budgets.
+4. Consulter le tableau de bord, clôturer les interventions et exporter les résultats.
 
-## Performance avancée et plan d'action
-Voir [PERFORMANCE.md](PERFORMANCE.md) : disponibilité, MTTR, MTBF estimé, préventif, COP et suivi des actions, données complémentaires fictives.
+## Méthodologie et traçabilité
+
+Les données techniques sont renseignées par l'utilisateur à partir des fiches constructeur, registres de maintenance, relevés et factures. Aucun coefficient constructeur ni consommation type n'est imposé.
+
+- MTTR : durée cumulée de réparation / pannes correctives clôturées.
+- Disponibilité observée : heures de fonctionnement / heures planifiées.
+- MTBF estimé : heures de fonctionnement / pannes clôturées couvertes par les périodes mesurées. Ce ratio n'est pas une mesure directe du temps entre deux pannes.
+- Respect du préventif : ordres préventifs achevés dans les délais / ordres échus non annulés.
+- COP observé : chaleur utile / électricité consommée (PAC, périodes renseignées).
+- Dépenses : coûts réels renseignés des interventions clôturées, OPEX/CAPEX distincts.
+
+Les indicateurs impossibles à calculer sont affichés comme non disponibles. Les données saisies doivent être contrôlées avant exploitation.
+
+## Architecture et limites
+
+Application statique HTML/CSS/JavaScript sans dépendance d'exécution ni serveur. Stockage local dans le navigateur, sauvegarde JSON exportable. Il n'y a pas de comptes, de synchronisation multiutilisateur, de connexion automatique à la GTB, ni de diagnostic prédictif. Une sauvegarde régulière est indispensable.
+
+Tests du moteur et de l'export : `node --test test-gmao.cjs`.
+
+Le projet antérieur d'analyse CVC (scripts et données de démonstration) reste conservé pour l'historique ; il n'alimente pas la GMAO.
